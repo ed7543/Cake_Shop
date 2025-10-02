@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <div class="row bg-danger p-5">
+        <div class="col p-5">
+            <h1 class="text-light p-5">Explore the wonderland of tastes!</h1>
+            <span class="text-light p-5">Assignment for HCI Exam in january 2025</span>
+            <div class="row p-5">
+                <div class="col pl-5">
+                    <button type="button" class="btn btn-light text">Get Started</button>
+                    <button type="button" class="btn btn-outline-light">Learn More</button>
+                </div>
+            </div>
+        </div>
+        <div class="col p-5">
+            <img src="https://barnimages.com/wp-content/uploads/2019/04/20190429-barnimages-006-960x640.jpg" style="width: 450px; height: 300px">
+        </div>
+    </div>
+    <div class="row bg-light p-5 justify-content-center">
+        <p class="text-center text-body-tertiary p-5" style="max-width: 900px">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur corporis doloribus facere laudantium provident repudiandae sint temporibus! Assumenda error et, incidunt maxime nobis obcaecati. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus aliquam architecto asperiores autem commodi consequatur dicta doloribus ea minima, nemo nihil optio, provident quo reiciendis sint sunt temporibus voluptate voluptatum.</p>
+        <span class="text-center p-5">John Pork / CEO, Cakery&Bakery</span>
+    </div>
+
+    <div class="row p-5 justify-content-center">
+    <h1 class="text-danger text-center">Products</h1>
+    <p class="text-secondary text-center">Add more products in the edit form</p>
+    </div>
+
+    <div class="row">
+    {% for cake in cakes %}
+        <div class="col-4">
+            <div class="card" style="width: 18rem;">
+              <img src={{ "cake.image.url" }} class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">{{ cake.name }}</h5>
+                <p class="card-text">{{ cake.description }}</p>
+                <p>{{ cake.baker }}</p>
+              </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% endblock %}
